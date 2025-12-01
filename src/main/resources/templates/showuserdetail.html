@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户详情</title>
+    <style>
+        .container { width: 50%; margin: 20px auto; }
+        .form-group { margin: 10px 0; }
+        label { display: inline-block; width: 100px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>用户详情</h1>
+    <form th:action="@{/user/updateuser}" th:object="${user}" method="post">
+        <input type="hidden" th:field="*{uid}">
+
+        <div class="form-group">
+            <label>姓名：</label>
+            <input type="text" th:field="*{uname}">
+        </div>
+
+        <div class="form-group">
+            <label>年龄：</label>
+            <input type="number" th:field="*{uage}">
+        </div>
+
+        <div class="form-group">
+            <label>性别：</label>
+            <select th:field="*{usex}">
+                <option value="男">男</option>
+                <option value="女">女</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>密码：</label>
+            <input type="password" th:field="*{upass}">
+        </div>
+
+        <div class="form-group">
+            <label>账户余额：</label>
+            <input type="number" step="0.01" th:field="*{acount}">
+        </div>
+
+        <div class="form-group">
+            <button type="submit">保存修改</button>
+            <a href="/user/selectAllUser">返回列表</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
